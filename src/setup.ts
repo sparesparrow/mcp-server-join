@@ -7,6 +7,7 @@
  */
 import { createInterface } from "node:readline";
 import { detectCurrent, fetchDevices } from "./join.js";
+import { adviseClients, formatAdvice } from "./clients.js";
 import { DEVICES_PATH, SECRETS_PATH, apiKey, saveApiKey, saveInventory, type StoredDevice } from "./store.js";
 
 const err = (s: string) => process.stderr.write(s + "\n");
@@ -86,5 +87,6 @@ export async function setup(argv: string[]) {
 
   saveInventory({ updatedAt: new Date().toISOString(), currentDeviceId: current?.id, defaultPhoneId: phone?.id, devices });
   err(`Saved ${devices.length} device(s) to ${DEVICES_PATH}. Current: ${current?.name ?? "none"}, default phone: ${phone?.name ?? "none"}.`);
+  err("\n" + formatAdvice(adviseClients(current, devices)));
   err("\nDone. Claude Code: claude mcp add join -- npx -y mcp-server-join");
 }

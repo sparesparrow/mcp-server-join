@@ -4,10 +4,12 @@
  *   mcp-server-join            MCP over stdio
  *   mcp-server-join setup      one-time setup: API key → secrets.json, devices → devices.json
  *   mcp-server-join devices    print the device inventory (refreshes it)
+ *   mcp-server-join doctor     platform, whether this device is in Join, which Join client to install
  */
 import { McpServer } from "@modelcontextprotocol/server";
 import { serveStdio } from "@modelcontextprotocol/server/stdio";
 import { refreshInventory } from "./join.js";
+import { adviseClients, formatAdvice } from "./clients.js";
 import { setup } from "./setup.js";
 import { registerTools } from "./tools.js";
 
@@ -36,10 +38,16 @@ if (cmd === "setup") {
       console.log(`${d.name}\t${d.type}\t${d.id}\t${d.capabilities.join(",")}${tags.length ? `\t(${tags.join(", ")})` : ""}`);
     }
   }).catch(e => { console.error((e as Error).message); process.exit(1); });
+} else if (cmd === "doctor") {
+  refreshInventory().then(inv => {
+    const cur = inv.devices.find(d => d.id === inv.currentDeviceId);
+    console.log(`Join key: OK, ${inv.devices.length} device(s). Current: ${cur?.name ?? "not detected"}.`);
+    console.log(formatAdvice(adviseClients(cur, inv.devices)));
+  }).catch(e => { console.error((e as Error).message); console.log(formatAdvice(adviseClients(undefined, []))); process.exit(1); });
 } else if (cmd === "--version" || cmd === "-v") {
   console.log(VERSION);
 } else if (cmd && cmd !== "serve") {
-  console.error("usage: mcp-server-join [serve | setup [--api-key-stdin] [--current X] [--phone X] [--yes] | devices | --version]");
+  console.error("usage: mcp-server-join [serve | setup [--api-key-stdin] [--current X] [--phone X] [--yes] | devices | doctor | --version]");
   process.exit(2);
 } else {
   serveStdio(createServer);

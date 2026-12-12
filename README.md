@@ -27,6 +27,24 @@ Setup writes, under `~/.config/join-mcp/` (override with `JOIN_MCP_HOME`), both 
 Scripted: `echo "$KEY" | npx -y mcp-server-join setup --api-key-stdin --yes --current "Pixel 10a" --phone "Pixel 10a"`.
 `JOIN_API_KEY` in the environment takes precedence over `secrets.json`. `npx mcp-server-join devices` refreshes and prints the inventory.
 
+Check later with `npx -y mcp-server-join doctor`.
+
+## Which Join app each device needs
+
+The server only needs the API key. A Join client is needed on a device only so it can receive pushes.
+Setup prints this for the device you run it on, `mcp-server-join doctor` prints it later, and
+`join_devices` includes it. Nothing is installed automatically: the apps come from stores and run
+under the user's own account, so suggest the install and let the user do it.
+
+| Platform | Install | Receives |
+|---|---|---|
+| Android phone/tablet | Join app from Google Play (Tasker optional, for `join_tasker_command`) | everything; phones also call and SMS |
+| Windows, macOS, Linux desktop | Join Desktop (github.com/joaomgcd/JoinDesktop) or the Join browser extension | notifications, links, clipboard, files |
+| Headless Linux, servers, Termux/PRoot | nothing | (sends only; targets are the other devices) |
+| iOS | Join web app added to the home screen | notifications, links, clipboard |
+
+Speech, calls and SMS need an Android phone in the Join account; if there is none, say so.
+
 ## Use it
 
 **Claude Code plugin** (MCP server + skill):

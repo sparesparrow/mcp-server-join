@@ -1,6 +1,7 @@
 import type { McpServer } from "@modelcontextprotocol/server";
 import * as z from "zod/v4";
 import { push, refreshInventory, inventory, resolveTarget, type Capability } from "./join.js";
+import { adviseClients, formatAdvice } from "./clients.js";
 import { loadInventory, saveInventory } from "./store.js";
 
 const text = (t: string) => ({ content: [{ type: "text" as const, text: t }] });
@@ -70,10 +71,11 @@ export function registerTools(server: McpServer) {
     const rows = inv.devices.map(d => ({
       ...d, current: d.id === inv.currentDeviceId, default_phone: d.id === inv.defaultPhoneId
     }));
+    const advice = adviseClients(inv.devices.find(d => d.id === inv.currentDeviceId), inv.devices);
     const md = rows.map(d => `- **${d.name}** (${d.type}${d.model ? `, ${d.model}` : ""})${d.current ? " ← current" : ""}${d.default_phone ? " ← default phone" : ""}\n  id \`${d.id}\` · ${d.capabilities.join(", ")}`).join("\n");
     return {
-      content: [{ type: "text" as const, text: (md || "No devices. Install Join and sign in with the same Google account.") + `\n\nUpdated ${inv.updatedAt}.` }],
-      structuredContent: { updatedAt: inv.updatedAt, devices: rows }
+      content: [{ type: "text" as const, text: (md || "No devices. Install Join and sign in with the same Google account.") + `\n\nUpdated ${inv.updatedAt}.\n\n${formatAdvice(advice)}` }],
+      structuredContent: { updatedAt: inv.updatedAt, devices: rows, clients: advice }
     };
   });
 

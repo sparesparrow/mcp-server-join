@@ -40,6 +40,22 @@ Start with `join_devices` (add `refresh: true` after the user adds or renames a 
 | group (`group.all`, `group.android`, …) | notify url clipboard say tasker |
 | tasker, ip, mqtt, ifttt, node_red | tasker (text command) |
 
+## Which Join app each device needs
+
+The server only needs the API key. A Join client is needed on a device only so it can receive pushes.
+Setup prints this for the device you run it on, `mcp-server-join doctor` prints it later, and
+`join_devices` includes it. Nothing is installed automatically: the apps come from stores and run
+under the user's own account, so suggest the install and let the user do it.
+
+| Platform | Install | Receives |
+|---|---|---|
+| Android phone/tablet | Join app from Google Play (Tasker optional, for `join_tasker_command`) | everything; phones also call and SMS |
+| Windows, macOS, Linux desktop | Join Desktop (github.com/joaomgcd/JoinDesktop) or the Join browser extension | notifications, links, clipboard, files |
+| Headless Linux, servers, Termux/PRoot | nothing | (sends only; targets are the other devices) |
+| iOS | Join web app added to the home screen | notifications, links, clipboard |
+
+Speech, calls and SMS need an Android phone in the Join account; if there is none, say so.
+
 ## Choosing the target
 
 `device` is optional on every tool:
