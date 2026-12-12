@@ -1,0 +1,32 @@
+{
+  "name": "mcp-server-join",
+  "version": "0.1.0",
+  "description": "MCP server for Join by joaoapps: list your devices and their capabilities, push notifications, links, clipboard, speech, calls, SMS and Tasker commands. Targets the device you are on by default.",
+  "mcpName": "io.github.sparesparrow/mcp-server-join",
+  "type": "module",
+  "bin": { "mcp-server-join": "dist/index.js" },
+  "files": ["dist", "README.md", "LICENSE"],
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "setup": "node dist/index.js setup",
+    "smoke": "tsx scripts/smoke.ts",
+    "prepublishOnly": "npm run build && npm run smoke"
+  },
+  "keywords": ["mcp", "model-context-protocol", "join", "joaoapps", "android", "tasker", "notifications", "claude"],
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/sparesparrow/mcp-server-join.git" },
+  "homepage": "https://github.com/sparesparrow/mcp-server-join#readme",
+  "bugs": { "url": "https://github.com/sparesparrow/mcp-server-join/issues" },
+  "engines": { "node": ">=20.3" },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.5.0",
+    "zod": "^4.2.0"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.5.0",
+    "@types/node": "^24.0.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.9.3"
+  }
+}

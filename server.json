@@ -1,0 +1,29 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
+  "name": "io.github.sparesparrow/mcp-server-join",
+  "title": "Join (joaoapps)",
+  "description": "Push notifications, links, clipboard, speech, calls, SMS and Tasker commands to your Join devices.",
+  "repository": { "url": "https://github.com/sparesparrow/mcp-server-join", "source": "github" },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "mcp-server-join",
+      "version": "0.1.0",
+      "transport": { "type": "stdio" },
+      "environmentVariables": [
+        { "name": "JOIN_API_KEY", "description": "Join API key. Optional if `npx mcp-server-join setup` was run.", "isSecret": true, "isRequired": false },
+        { "name": "JOIN_DEFAULT_DEVICE", "description": "Default target device name or ID (overrides auto-detection).", "isRequired": false }
+      ]
+    },
+    {
+      "registryType": "oci",
+      "identifier": "docker.io/sparesparrow/mcp-server-join:0.1.0",
+      "transport": { "type": "stdio" },
+      "environmentVariables": [
+        { "name": "JOIN_API_KEY", "description": "Join API key.", "isSecret": true, "isRequired": true },
+        { "name": "JOIN_DEFAULT_DEVICE", "description": "Default target device name or ID.", "isRequired": false }
+      ]
+    }
+  ]
+}

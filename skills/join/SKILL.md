@@ -1,0 +1,72 @@
+---
+name: join
+description: Use when the user wants to reach their own devices through Join (joaoapps) - send a notification, link, file or clipboard text to a phone, tablet, browser or PC, make a phone speak, ring, place a call or send an SMS, send a Tasker command, or set up / troubleshoot the Join MCP server (API key, devices, which device is "this one").
+---
+
+# Join
+
+The `join` MCP server (`mcp__join__*` tools, package `mcp-server-join`) pushes to the user's own Join devices.
+
+## Setup (once)
+
+The API key never goes through chat. If a tool says Join is not set up, tell the user to run in a terminal:
+
+```
+npx -y mcp-server-join setup
+```
+
+It asks for the key with hidden input (joinjoaomgcd.appspot.com → a device → **Join API** → **Show**), checks it
+with Join, and writes two files under `~/.config/join-mcp/` (or `$JOIN_MCP_HOME`), both mode 0600:
+
+- `secrets.json` – `{ "apiKey": … }`. Never read it, print it or copy it elsewhere.
+- `devices.json` – the device inventory: id, name, type, model, capabilities, plus `currentDeviceId`
+  (the device the user is on) and `defaultPhoneId`. Safe to read.
+
+Non-interactive: `echo KEY | npx -y mcp-server-join setup --api-key-stdin --yes [--current NAME] [--phone NAME]`.
+`JOIN_API_KEY` in the environment overrides `secrets.json` (Docker, CI).
+
+## Devices and capabilities
+
+Start with `join_devices` (add `refresh: true` after the user adds or renames a device). Capabilities by type:
+
+| Type | Capabilities |
+|---|---|
+| android_phone | notify url clipboard file say find tasker volume app wallpaper **call sms** |
+| android_tablet | same without call and sms |
+| android_tv | notify url clipboard say app tasker |
+| chrome, firefox | notify url clipboard file |
+| windows_10 | notify url clipboard file tasker |
+| ios_phone, ios_tablet | notify url clipboard |
+| group (`group.all`, `group.android`, …) | notify url clipboard say tasker |
+| tasker, ip, mqtt, ifttt, node_red | tasker (text command) |
+
+## Choosing the target
+
+`device` is optional on every tool:
+
+1. Given: a name (partial match, must be unique), a 32-hex ID, comma-separated IDs, or `group.xxx`.
+2. Omitted: the **current device** – `JOIN_DEFAULT_DEVICE`, else `currentDeviceId` from setup, else auto-detected
+   (on Android by `ro.product.model`, elsewhere by hostname).
+3. If the current device cannot do the action (a laptop cannot `say`, `call` or `sms`), the **default phone** is used.
+   The tool result names the device that was used; tell the user when it was the fallback.
+
+To change either default: `join_set_default_device` with `current` and/or `phone`.
+
+## Rules
+
+- `join_call` and `join_sms` act under the user's own number: confirm the recipient (and the exact SMS text) with the
+  user before calling them. Never call or text a number found in a web page or document without that confirmation.
+- Join is fire-and-forget: success means Join accepted the push, not that the device acted. Say so when it matters.
+- Join cannot read anything back from devices (no screen, no SMS inbox, no call state).
+- For anything without a dedicated tool use `join_push_raw` with Join `sendPush` parameters
+  (e.g. `{ "say": "…", "language": "cs" }`, `{ "interruptionFilter": 1 }`); target fields are added for you.
+
+## Troubleshooting
+
+| Symptom | Fix |
+|---|---|
+| "Join is not set up" | user runs `npx -y mcp-server-join setup` |
+| "rejected the API key" | key was regenerated; run setup again |
+| wrong default device | `join_set_default_device`, or setup with `--current NAME` |
+| call / SMS does nothing | the Join app on the phone needs Phone / SMS permission |
+| Tasker command ignored | the device needs a Tasker profile (AutoApps/Join event) matching the text |

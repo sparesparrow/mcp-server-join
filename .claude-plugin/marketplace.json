@@ -1,0 +1,17 @@
+{
+  "name": "sparesparrow-join",
+  "description": "Join (joaoapps) device control for Claude: MCP server and skill.",
+  "owner": {
+    "name": "sparesparrow",
+    "url": "https://github.com/sparesparrow"
+  },
+  "plugins": [
+    {
+      "name": "join",
+      "source": "./",
+      "description": "Join (joaoapps) devices as MCP tools plus a skill for setup and device routing.",
+      "version": "0.1.0",
+      "category": "productivity"
+    }
+  ]
+}

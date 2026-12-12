@@ -1,0 +1,26 @@
+{
+  "name": "join",
+  "version": "0.1.0",
+  "description": "Control your Join (joaoapps) devices from Claude: notifications, links, clipboard, files, speech, calls, SMS, Tasker commands. Targets the device you are on by default.",
+  "author": {
+    "name": "sparesparrow",
+    "url": "https://github.com/sparesparrow"
+  },
+  "homepage": "https://github.com/sparesparrow/mcp-server-join",
+  "repository": "https://github.com/sparesparrow/mcp-server-join",
+  "license": "MIT",
+  "keywords": [
+    "join",
+    "joaoapps",
+    "android",
+    "tasker",
+    "notifications",
+    "mcp"
+  ],
+  "network": {
+    "hosts": [
+      "joinjoaomgcd.appspot.com",
+      "registry.npmjs.org"
+    ]
+  }
+}
