@@ -25,6 +25,18 @@ with Join, and writes two files under `~/.config/join-mcp/` (or `$JOIN_MCP_HOME`
 Non-interactive: `echo KEY | npx -y mcp-server-join setup --api-key-stdin --yes [--current NAME] [--phone NAME]`.
 `JOIN_API_KEY` in the environment overrides `secrets.json` (Docker, CI).
 
+**Cloud sessions (Claude Code on the web):** the container is fresh each time, so there is no
+`secrets.json`. The user adds `JOIN_API_KEY` as an environment variable in the cloud environment's
+settings themselves, and `joinjoaomgcd.appspot.com` must be an allowed host. Join takes the key as a URL
+query parameter, so it cannot be a header-injected network secret. Never set it for them.
+A cloud container is not a Join device: always target a named device or rely on the default phone.
+
+## Related skills
+
+- `join-notify`: ping the user when work is done or needs them (notification, speech).
+- `join-handoff`: open links, set clipboard, send files to a device.
+- `join-tasker`: trigger Tasker automations and design the receiving profiles.
+
 ## Devices and capabilities
 
 Start with `join_devices` (add `refresh: true` after the user adds or renames a device). Capabilities by type:
@@ -81,7 +93,8 @@ To change either default: `join_set_default_device` with `current` and/or `phone
 
 | Symptom | Fix |
 |---|---|
-| "Join is not set up" | user runs `npx -y mcp-server-join setup` |
+| "Join is not set up" | user runs `npx -y mcp-server-join setup`; in a cloud session, `JOIN_API_KEY` is missing from the environment |
+| fetch failed / host not allowed (cloud) | `joinjoaomgcd.appspot.com` is not in the environment's allowed hosts |
 | "rejected the API key" | key was regenerated; run setup again |
 | wrong default device | `join_set_default_device`, or setup with `--current NAME` |
 | call / SMS does nothing | the Join app on the phone needs Phone / SMS permission |

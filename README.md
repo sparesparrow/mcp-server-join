@@ -47,7 +47,7 @@ Speech, calls and SMS need an Android phone in the Join account; if there is non
 
 ## Use it
 
-**Claude Code plugin** (MCP server + skill):
+**Claude Code plugin** (MCP server + skills `join`, `join-notify`, `join-handoff`, `join-tasker`):
 
 ```bash
 /plugin marketplace add sparesparrow/mcp-server-join
