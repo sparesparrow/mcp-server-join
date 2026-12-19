@@ -121,7 +121,11 @@ npx @modelcontextprotocol/inspector node dist/index.js
 2. npm: `npm publish` (runs build + smoke; `mcpName` in package.json lets the MCP registry verify ownership).
 3. Docker Hub: `docker buildx build --platform linux/amd64,linux/arm64 -t sparesparrow/mcp-server-join:0.1.0 -t sparesparrow/mcp-server-join:latest --push .`
 4. MCP registry: `mcp-publisher login github && mcp-publisher publish` (reads `server.json`).
-5. Bump the version in `package.json`, `server.json`, `.claude-plugin/*.json`, `.mcp.json` and `src/index.ts` together.
+5. Claude plugin directory: run `claude plugin validate .`, then submit at https://claude.ai/directory/manage
+   → **Submit new** → **Plugin bundle** (repo `sparesparrow/mcp-server-join`, path `/`, branch `master`). The listing
+   icon is `.claude-plugin/icon.png` and is taken only on the first submission. Later releases: merge to `master`, the
+   directory rescans (or press **Check for new commits**).
+6. Bump the version in `package.json`, `server.json`, `.claude-plugin/*.json`, `.mcp.json` and `src/index.ts` together.
 
 ## License
 
