@@ -2,7 +2,6 @@
   "name": "join",
   "version": "0.1.0",
   "description": "Control your Join (joaoapps) devices from Claude: notifications, links, clipboard, files, speech, calls, SMS, Tasker commands. Targets the device you are on by default.",
-  "icon": ".claude-plugin/icon.png",
   "author": {
     "name": "sparesparrow",
     "url": "https://github.com/sparesparrow"
@@ -18,10 +17,5 @@
     "notifications",
     "mcp"
   ],
-  "network": {
-    "hosts": [
-      "joinjoaomgcd.appspot.com",
-      "registry.npmjs.org"
-    ]
-  }
+  "skills": "./plugin/skills/"
 }

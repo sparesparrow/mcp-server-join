@@ -5,7 +5,15 @@ description: Use when the user wants to reach their own devices through Join (jo
 
 # Join
 
-The `join` MCP server (`mcp__join__*` tools, package `mcp-server-join`) pushes to the user's own Join devices.
+The `join` MCP server (`join_*` tools, package `mcp-server-join`) pushes to the user's own Join devices.
+
+If there are no `join_*` tools, the server is not added yet. In Claude Code the user adds it with:
+
+```
+claude mcp add join -- npx -y mcp-server-join
+```
+
+It runs on the user's computer, so it does not work on claude.ai.
 
 ## Setup (once)
 
@@ -16,13 +24,13 @@ npx -y mcp-server-join setup
 ```
 
 It asks for the key with hidden input (joinjoaomgcd.appspot.com → a device → **Join API** → **Show**), checks it
-with Join, and writes two files under `~/.config/join-mcp/` (or `$JOIN_MCP_HOME`), both mode 0600:
+with Join, and writes two files under `~/.config/join-mcp/` (or the folder named by `JOIN_MCP_HOME`), both mode 0600:
 
 - `secrets.json` – `{ "apiKey": … }`. Never read it, print it or copy it elsewhere.
 - `devices.json` – the device inventory: id, name, type, model, capabilities, plus `currentDeviceId`
   (the device the user is on) and `defaultPhoneId`. Safe to read.
 
-Non-interactive: `echo KEY | npx -y mcp-server-join setup --api-key-stdin --yes [--current NAME] [--phone NAME]`.
+For scripted setup, see the project README.
 `JOIN_API_KEY` in the environment overrides `secrets.json` (Docker, CI).
 
 **Cloud sessions (Claude Code on the web):** the container is fresh each time, so there is no
