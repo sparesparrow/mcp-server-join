@@ -60,7 +60,7 @@ Replace `DEVICE_ID`, and swap the last line's parameters for the action:
 | open a link | `url` | all |
 | clipboard | `clipboard` | all |
 | file | `file` (a public URL) | not iOS |
-| speak | `say`, `language` | Android |
+| speak | `say`, `language` (for example `en-US`, `cs-CZ`) | Android |
 | ring | `find=true` | Android phone, tablet |
 | Tasker command | `text`, without `title` | devices with Tasker |
 | volume | `mediaVolume`, `ringVolume`, `alarmVolume` (usually 0-15) | Android phone, tablet |
