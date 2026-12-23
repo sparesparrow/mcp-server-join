@@ -27,7 +27,7 @@ link to open on the device.
 | Situation | Tool | Notes |
 |---|---|---|
 | Default: result plus a link | `join_notify` | `title` ≤ 40 chars, `text` leads with what they act on, `url` opens on tap |
-| Hands busy, they asked to hear it, or it is urgent | `join_say` | short sentence, `language` = the user's language (`cs` for Czech) |
+| Hands busy, they asked to hear it, or it is urgent | `join_say` | short sentence, `language` = the user's language (for example `en`, `cs`) |
 | Both | `join_notify` then `join_say` | speech is one line, details stay in the notification |
 | Must not be missed and they asked for it | `join_find_device` | rings loudly; only on explicit request |
 
@@ -40,16 +40,16 @@ say so when it was the fallback.
 - Lead with the outcome and the next action: `CI red: 2 auth tests` beats `Task finished`.
 - One notification, at most ~200 chars of `text`; the rest goes in the chat or the linked page.
 - `url`: the PR, the failing job log, the artifact, the published page. Only public or the user's own URLs.
-- Write in the language the user speaks to you (Czech for this user unless they write otherwise).
+- Write in the language the user speaks to you.
 - No secrets, tokens, full logs, or text copied from web pages or other people's messages: a notification
   shows on a lock screen.
 
 Examples:
 
 ```
-join_notify  title="PR #42 zelený"  text="Všechny checky prošly, čeká na tvůj review."  url="https://github.com/…/pull/42"
-join_notify  title="Build selhal"   text="cargo test: 1 failing (paygate::ledger). Log v odkazu."  url="<job log URL>"
-join_say     text="Hotovo, testy prošly."  language="cs"
+join_notify  title="PR #42 is green"  text="All checks passed, waiting for your review."  url="<PR URL>"
+join_notify  title="Build failed"     text="1 test failing. The log is in the link."      url="<job log URL>"
+join_say     text="Done, the tests passed."  language="en"
 ```
 
 ## Quiet hours and Do Not Disturb
@@ -62,5 +62,5 @@ Join cannot tell whether a device is in DND; do not change it with `join_push_ra
 ## After sending
 
 Join is fire-and-forget: "sent" means Join accepted the push, not that the user saw it. Say
-"poslal jsem notifikaci na <device>", not "you have been notified". Join cannot read replies; the user
+"sent a notification to <device>", not "you have been notified". Join cannot read replies; the user
 answers in this chat.

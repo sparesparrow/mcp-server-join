@@ -13,7 +13,7 @@ If there are no `join_*` tools, send with the `join-web` skill, which needs no s
 claude mcp add join -- npx -y mcp-server-join
 ```
 
-It runs on the user's computer, so it does not work on claude.ai.
+The server runs where Claude Code runs (the user's computer or a cloud session), not in claude.ai chat.
 
 ## Setup (once)
 
@@ -22,7 +22,8 @@ The API key never goes through chat.
 The `join@sparesparrow-join` plugin asks for the key when it is installed. If it is installed but there are no
 `join_*` tools, the key is probably missing: the user enters it with `/plugin configure join@sparesparrow-join`.
 
-For a server added with `claude mcp add`, if a tool says Join is not set up, tell the user to run in a terminal:
+In a cloud session, never ask the user to run commands: send with `join-web`. On the user's own computer, for a server
+added with `claude mcp add`, if a tool says Join is not set up, tell the user to run in a terminal:
 
 ```
 npx -y mcp-server-join setup
@@ -106,7 +107,7 @@ To change either default: `join_set_default_device` with `current` and/or `phone
 
 | Symptom | Fix |
 |---|---|
-| "Join is not set up" | user runs `npx -y mcp-server-join setup`; in a cloud session, `JOIN_API_KEY` is missing from the environment |
+| "Join is not set up" | on their computer the user runs `npx -y mcp-server-join setup`; in a cloud session `JOIN_API_KEY` is missing from the environment |
 | fetch failed / host not allowed (cloud) | `joinjoaomgcd.appspot.com` is not in the environment's allowed hosts |
 | "rejected the API key" | key was regenerated; run setup again |
 | wrong default device | `join_set_default_device`, or setup with `--current NAME` |
