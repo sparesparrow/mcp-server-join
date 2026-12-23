@@ -27,7 +27,7 @@ device that cannot do it, tell the user which devices can (from `join_devices`).
 - "phone", "mobil" → leave `device` out if the user is on the phone, else the default phone's name.
 - "PC", "laptop", "počítač" → the `windows_10`, `chrome` or `firefox` device; if there are several, ask once
   or use the one marked current.
-- "everywhere" → a group, e.g. `group.all` (notify, url, clipboard only).
+- "everywhere" → a group, e.g. `group.all` (notifications, links, clipboard, speech and Tasker commands).
 
 ## Files
 
@@ -44,12 +44,11 @@ Never upload the user's files to a third-party paste or file host on your own in
 
 ## Clipboard rules
 
-- Clipboard content is visible to every app on the device and often synced to clipboard history
-  (cliphist-android keeps it). Never put passwords, API keys, tokens, recovery codes or private keys there.
+- Clipboard content is visible to every app on the device and may be kept in clipboard history. Never put passwords, API keys, tokens, recovery codes or private keys there.
 - One item per push; the last push wins. For several items, send them one at a time only when the user is
   pasting them one at a time, otherwise join them with newlines.
 
 ## Confirm in one line
 
-Report what went where: "Odkaz na PR #42 otevřen na Pixel 10a." If the server used the fallback device,
+Report what went where, in the user's language: "Opened the PR link on your phone." If the server used the fallback device,
 say so. Join cannot confirm the device acted.

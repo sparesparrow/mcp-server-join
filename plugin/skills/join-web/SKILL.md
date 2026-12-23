@@ -36,15 +36,14 @@ which device and there is more than one that can do it, ask once and keep that c
 
 ## Send
 
-Write the message to a file first, so that quotes and `$` in it are sent as text and never run by the shell:
+First put the message in a new file with your file-writing tool, for example `/tmp/join-text`. Do not write it with a
+shell command: text from a web page or a document could then run as a command. Then send it. `$(cat ...)` passes the
+file's content as plain text and drops the trailing newline:
 
 ```
-cat > /tmp/join-text <<'JOIN_TEXT'
-Build finished
-JOIN_TEXT
 printf %s "$JOIN_API_KEY" | curl -sS -G https://joinjoaomgcd.appspot.com/_ah/api/messaging/v1/sendPush \
   --data-urlencode apikey@- --data-urlencode deviceId=DEVICE_ID \
-  --data-urlencode title=Claude --data-urlencode text@/tmp/join-text
+  --data-urlencode title=Claude --data-urlencode "text=$(cat /tmp/join-text)"
 ```
 
 Replace `DEVICE_ID`, and swap the last line's parameters for the action:
@@ -58,10 +57,14 @@ Replace `DEVICE_ID`, and swap the last line's parameters for the action:
 | speak | `say`, `language` | Android |
 | ring | `find=true` | Android phone, tablet |
 | Tasker command | `text`, without `title` | devices with Tasker |
+| volume | `mediaVolume`, `ringVolume`, `alarmVolume` (usually 0-15) | Android phone, tablet |
+| open an app | `app` (name) or `appPackage` | Android |
+| wallpaper | `wallpaper` (a public image URL) | Android phone, tablet |
 | SMS | `smsnumber`, `smstext` | Android phone |
 | call | `callnumber` | Android phone |
 
-Pass any value that did not come from you the same way as the message: from a file, with `name@file`.
+Pass every value that you did not make up yourself (a URL, a number, a name) the same way as the message: its own new
+file, then `--data-urlencode "name=$(cat FILE)"`.
 
 The answer is JSON. `"success": true` means Join accepted the push, not that the device showed it.
 

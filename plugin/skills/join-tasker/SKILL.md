@@ -1,6 +1,6 @@
 ---
 name: join-tasker
-description: Use to run Tasker automations on the user's Android devices remotely through Join - send a Tasker/AutoApps command (e.g. "lights=:=off", "claude=:=status"), design the matching Tasker profile, set volumes or open apps from a cloud or desktop session that cannot reach the phone directly, or debug "Tasker did nothing". Also for wiring android-assistant flows (voice assistant, agents, phone events) from outside the phone. Not for driving the phone screen; that is the android-assistant MCP when running on the phone.
+description: Use to run Tasker automations on the user's Android devices remotely through Join - send a Tasker/AutoApps command (e.g. "lights=:=off", "claude=:=status"), design the matching Tasker profile, set volumes or open apps from a cloud or desktop session that cannot reach the phone directly, or debug "Tasker did nothing". Not for driving the phone screen.
 ---
 
 # Tasker through Join
@@ -19,7 +19,7 @@ Use the AutoApps convention `command=:=parameter`, lowercase command words:
 lights=:=off
 volume=:=media 5
 claude=:=status
-agent=:=gemini=:=Shrň dnešní notifikace
+agent=:=gemini=:=Summarize today's notifications
 ```
 
 The Tasker event exposes the received text as a variable; its exact name is in the event's variable list
@@ -33,9 +33,6 @@ command word.
 3. Task: split the received text on `=:=` (Variable Split), act on the parts. For a reply, end with Join Action → Send Push back to
    a device that the user reads.
 4. Test from this session with `join_tasker_command` and the exact text.
-
-When android-assistant runs on the phone, prefer its own Tasker tooling (`phone/tasker/`, `tasker-dev`
-agent) for building the XML; this skill only triggers what already exists.
 
 ## Safety
 

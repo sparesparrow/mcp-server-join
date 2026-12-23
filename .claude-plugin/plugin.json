@@ -1,6 +1,6 @@
 {
   "name": "join",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Control your Join (joaoapps) devices from Claude: notifications, links, clipboard, files, speech, calls, SMS, Tasker commands. Targets the device you are on by default.",
   "author": {
     "name": "sparesparrow",
