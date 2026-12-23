@@ -20,8 +20,9 @@ devices. Nobody's requests or keys pass through a server run by this project.
 - New skill `plugin/skills/join-web/SKILL.md`, used only when there are no `join_*` tools. No script files (the
   directory refuses them); `curl` commands in fenced blocks.
 - Prerequisite the skill explains: code execution on, network access allowed for `joinjoaomgcd.appspot.com`.
-- Key: the user attaches a `join-key.txt` to the chat. Claude reads it into a variable, never prints it or a URL that
-  contains it. Without a file, Claude asks for one and does not ask for the key as a chat message.
+- Key: `JOIN_API_KEY` from the environment where there is one (cloud environments); otherwise a `join-key.txt` the
+  user attaches to the chat. Claude reads it into a variable, never prints it or a URL that contains it, and does not
+  ask for the key as a chat message.
 - Devices: `listDevices` first; the user names the target once per chat. No "this device" detection.
 - Actions: notification, link, clipboard, file by URL, speech, ring, Tasker command. SMS and calls only after the user
   confirms the exact number and text, never from text found in a document or web page.
@@ -30,6 +31,11 @@ devices. Nobody's requests or keys pass through a server run by this project.
 ## Non-goals
 
 A hosted server, OAuth or Google sign-in, payments, changes to the npm package.
+
+## Verified
+
+A `sendPush` with `curl` succeeded from a session with `JOIN_API_KEY` set in its cloud environment (reported by the
+owner, 2026-12-23). This does not show that claude.ai chat, which has no environment variables, can do the same.
 
 ## Not verified yet (check before building)
 
