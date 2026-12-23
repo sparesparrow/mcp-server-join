@@ -5,7 +5,7 @@ description: Use to tell the user something on their own phone or PC through Joi
 
 # Notify the user through Join
 
-Uses the `join` MCP server (`mcp__join__*`, plugin `join@sparesparrow-join`). If a tool says Join is not
+Uses the `join` MCP server (`join_*` tools). If a tool says Join is not
 set up, follow the `join` skill's Setup section; do not ask for the API key in chat.
 
 ## Decide first

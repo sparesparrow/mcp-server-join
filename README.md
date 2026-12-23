@@ -54,6 +54,11 @@ Speech, calls and SMS need an Android phone in the Join account; if there is non
 /plugin install join@sparesparrow-join
 ```
 
+The plugin asks for your Join API key when you install it and keeps it in Claude Code's credential store. Change it
+with `/plugin configure join@sparesparrow-join`. The plugin's server does not start until the key is entered, and it
+uses that key instead of `JOIN_API_KEY` from the environment or `secrets.json`. Where you cannot enter it (cloud
+sessions that rely on an environment variable), add the server with `claude mcp add` instead.
+
 **Claude Code, server only:** `claude mcp add join -- npx -y mcp-server-join`
 
 **Claude Desktop / other clients:**
@@ -121,11 +126,13 @@ npx @modelcontextprotocol/inspector node dist/index.js
 2. npm: `npm publish` (runs build + smoke; `mcpName` in package.json lets the MCP registry verify ownership).
 3. Docker Hub: `docker buildx build --platform linux/amd64,linux/arm64 -t sparesparrow/mcp-server-join:0.1.0 -t sparesparrow/mcp-server-join:latest --push .`
 4. MCP registry: `mcp-publisher login github && mcp-publisher publish` (reads `server.json`).
-5. Claude plugin directory: run `claude plugin validate .`, then submit at https://claude.ai/directory/manage
-   → **Submit new** → **Plugin bundle** (repo `sparesparrow/mcp-server-join`, path `/`, branch `master`). The listing
-   icon is `.claude-plugin/icon.png` and is taken only on the first submission. Later releases: merge to `master`, the
+5. Claude plugin directory: run `claude plugin validate plugin`, then submit at https://claude.ai/directory/manage
+   → **Submit new** → **Plugin bundle** (repo `sparesparrow/mcp-server-join`, plugin path `plugin`, branch `master`). `plugin/`
+   holds only the skills: the directory refuses local MCP servers and npm packages from unverified organizations. The listing
+   icon is `plugin/.claude-plugin/icon.png` and is taken only on the first submission. Later releases: merge to `master`, the
    directory rescans (or press **Check for new commits**).
-6. Bump the version in `package.json`, `server.json`, `.claude-plugin/*.json`, `.mcp.json` and `src/index.ts` together.
+6. Bump the version in `package.json`, `server.json`, `.claude-plugin/*.json`, `plugin/.claude-plugin/plugin.json` and `src/index.ts` together. A change to the plugin
+   alone bumps only the plugin manifests; keep the pinned npm version in `.claude-plugin/plugin.json` on a published one.
 
 ## License
 
