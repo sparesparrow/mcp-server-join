@@ -34,6 +34,23 @@ command word.
    a device that the user reads.
 4. Test from this session with `join_tasker_command` and the exact text.
 
+## Running a Termux script from a push
+
+For "start something on my phone" (a server, a sync), the chain is Join push → Tasker → Termux:Tasker → a script.
+
+- One fixed keyword per script, matched exactly (no wildcard), and the task passes no arguments. Never hand the push
+  text to a shell or `eval`: anyone who can push to the phone could then run code on it.
+- Termux and Termux:Tasker come from the same source (F-Droid or GitHub, not Google Play).
+- The script goes in `~/.termux/tasker/`, mode 700. Tasker needs the permission `com.termux.permission.RUN_COMMAND`
+  (Android settings, Apps, Tasker, Permissions).
+- In the task: Plugin → Termux:Tasker → Executable = the script's name, with *Wait for result* on.
+- The script fails loudly (a toast and a line in a log file), because nothing is reported back through Join.
+- If it opens a service (SSH, VNC), allow keys only for SSH and bind VNC to `127.0.0.1`. Check the setting that is in
+  effect (`sshd -T`), not the config file: sshd uses the first value it finds.
+
+Test the chain with a harmless script first (a `ping` keyword that only writes a log line), check Tasker's Run Log,
+and only then send the real keyword.
+
 ## Safety
 
 - Only send commands the user asked for or that a Tasker profile they described expects. Never forward a
