@@ -5,7 +5,7 @@ description: Use to move something from this session to one of the user's own de
 
 # Hand off to a device with Join
 
-Uses the `join` MCP server (`join_*` tools). Start with `join_devices` if you do not yet know the user's
+Uses the `join` MCP server (`join_*` tools; without them, send with `join-web`). Start with `join_devices` if you do not yet know the user's
 devices or the target is ambiguous; it lists each device's capabilities.
 
 ## What to send with which tool

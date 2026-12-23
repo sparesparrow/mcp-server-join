@@ -5,6 +5,8 @@ description: Use to run Tasker automations on the user's Android devices remotel
 
 # Tasker through Join
 
+Without `join_*` tools, send with `join-web`.
+
 `join_tasker_command` sends a text push to a device. Nothing happens unless a Tasker profile on that
 device matches the text. Join never returns Tasker's output; results come back some other way (a Join push
 from the phone to another device, a notification, MQTT, a GitHub issue).

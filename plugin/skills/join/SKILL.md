@@ -7,7 +7,7 @@ description: Use when the user wants to reach their own devices through Join (jo
 
 The `join` MCP server (`join_*` tools, package `mcp-server-join`) pushes to the user's own Join devices.
 
-If there are no `join_*` tools, the server is not added yet. In Claude Code the user adds it with:
+If there are no `join_*` tools, send with the `join-web` skill, which needs no server. To add the server instead, the user runs:
 
 ```
 claude mcp add join -- npx -y mcp-server-join
