@@ -1,6 +1,8 @@
 # Design: Join push from claude.ai without a server
 
-Status: waiting for approval.
+Status: approved. Scope set by the owner on 2026-12-23: claude.ai/code sessions, including from the Claude Android app,
+with no commands typed by the user. This replaces "claude.ai chat" and the `join-key.txt` fallback below: the key
+comes from `JOIN_API_KEY` only.
 
 ## Intent
 
