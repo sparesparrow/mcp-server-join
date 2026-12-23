@@ -10,7 +10,7 @@
       "name": "join",
       "source": "./",
       "description": "Join (joaoapps) devices as MCP tools plus a skill for setup and device routing.",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "category": "productivity"
     }
   ]
