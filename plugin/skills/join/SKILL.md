@@ -17,7 +17,12 @@ It runs on the user's computer, so it does not work on claude.ai.
 
 ## Setup (once)
 
-The API key never goes through chat. If a tool says Join is not set up, tell the user to run in a terminal:
+The API key never goes through chat.
+
+The `join@sparesparrow-join` plugin asks for the key when it is installed. If it is installed but there are no
+`join_*` tools, the key is probably missing: the user enters it with `/plugin configure join@sparesparrow-join`.
+
+For a server added with `claude mcp add`, if a tool says Join is not set up, tell the user to run in a terminal:
 
 ```
 npx -y mcp-server-join setup
@@ -34,7 +39,7 @@ For scripted setup, see the project README.
 `JOIN_API_KEY` in the environment overrides `secrets.json` (Docker, CI).
 
 **Cloud sessions (Claude Code on the web):** the container is fresh each time, so there is no
-`secrets.json`. The user adds `JOIN_API_KEY` as an environment variable in the cloud environment's
+`secrets.json`. With a server added by `claude mcp add` (the plugin's own server ignores the variable), the user adds `JOIN_API_KEY` as an environment variable in the cloud environment's
 settings themselves, and `joinjoaomgcd.appspot.com` must be an allowed host. Join takes the key as a URL
 query parameter, so it cannot be a header-injected network secret. Never set it for them.
 A cloud container is not a Join device: always target a named device or rely on the default phone.
