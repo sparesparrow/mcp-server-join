@@ -1,7 +1,7 @@
 {
   "name": "sparesparrow-device-push",
   "displayName": "Device push (sparesparrow)",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Skills for using the mcp-server-join MCP server: notify your own phone or PC, hand off links, clipboard and files, and trigger Tasker. The server is added separately.",
   "icon": ".claude-plugin/icon.png",
   "author": {

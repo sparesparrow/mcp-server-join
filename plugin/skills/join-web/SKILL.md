@@ -9,20 +9,26 @@ Run the requests below yourself. Never ask the user to run a command.
 
 ## Before the first push
 
-Needed once, in the cloud environment's settings, which the user edits themselves:
-
-- an environment variable `JOIN_API_KEY` (from joinjoaomgcd.appspot.com, a device, **Join API**, **Show**)
-- `joinjoaomgcd.appspot.com` among the allowed hosts
-
-Check without showing the key:
+The cloud environment needs the key and the Join host. Only the user can add them: never write the key into any
+environment setting yourself. Check first, without showing the key:
 
 ```
 test -n "$JOIN_API_KEY" && echo "key set" || echo "key missing"
 ```
 
-If it is missing, say where to add it and stop. Never ask for the key in chat, never print it, never write it to a
-file, and never use `curl -v` (it prints the request URL, which holds the key). If the host is refused, say that it
-needs to be allowed.
+If the key is missing, give the user these steps in their language, then stop:
+
+1. Open joinjoaomgcd.appspot.com, pick a device, **Join API**, **Show**, and copy the key.
+2. On claude.ai/code in a browser, open the cloud environment menu in the session's title bar, then **Edit**. Use a
+   personal environment: everyone who can use an environment can read its variables.
+3. Under environment variables, add `JOIN_API_KEY=` followed by the key.
+4. Under network access, allow `joinjoaomgcd.appspot.com` and keep the hosts that are already there.
+5. Save and start a new session. The running one does not pick up the variable.
+
+This is needed once per environment. If only the host is refused, give steps 2, 4 and 5.
+
+Never ask for the key in chat, never print it, never write it to a file, and never use `curl -v` (it prints the
+request URL, which holds the key).
 
 ## Devices
 
